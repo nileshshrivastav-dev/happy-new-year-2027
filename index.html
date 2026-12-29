@@ -77,27 +77,10 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 .year{background-size:180% 180%;animation:gold-glimmer 8s ease-in-out infinite;filter:drop-shadow(0 7px 24px #e4ae5248);text-shadow:0 1px 0 #f4d89b0c}
 @keyframes gold-glimmer{0%,100%{background-position:0% 35%}50%{background-position:95% 65%}}
 #headline:focus{outline:none}
-#invitation{width:min(92vw,460px);max-height:calc(100dvh - 24px);overflow:auto;position:fixed;inset:0;margin:auto;border:1px solid #ca9d5b99;border-radius:27px;padding:29px 24px 24px;text-align:center;background:radial-gradient(ellipse at 50% 34%,#48304f 0%,#201936 48%,#0e1024 100%);color:#fff6e3;box-shadow:0 0 60px #e9b95c24,0 25px 100px #000a;animation:ny-open .4s both}
-#invitation::backdrop{background:#050513d9;backdrop-filter:blur(7px)}
-#invitation h2{font:400 clamp(25px,5.5vw,34px)/1.16 Georgia,serif;margin:14px 0 8px;color:#fff1cc;overflow-wrap:anywhere}
-#invitation .invite-copy{font-size:15px;margin:10px auto 18px;max-width:300px;line-height:1.65;color:#f8ead4}
-.invite-kicker{color:#e9ce96;font-size:11px;letter-spacing:.18em;font-weight:600}
-.elegant-envelope{width:min(70%,245px);height:145px;position:relative;margin:22px auto 15px;perspective:600px;filter:drop-shadow(0 9px 12px #0007);isolation:isolate}
-.env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:8px}
-.env-back{background:linear-gradient(145deg,#c6a363,#f8e6bd 46%,#c09457);border:1px solid #f8efce}
-.env-front{background:linear-gradient(150deg,#fce8b7,#cf9954);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);z-index:2}
-.env-flap{background:linear-gradient(160deg,#fff1c7,#e8bc75);clip-path:polygon(0 0,100% 0,50% 65%);z-index:3;transform-origin:top;transition:transform .65s ease}
-.env-letter{position:absolute;bottom:13px;left:9%;right:9%;height:112px;background:linear-gradient(140deg,#fffaf0,#f3dfb6);color:#71482b;border:1px solid #fff;border-radius:5px;padding:12px 4px;font:italic 25px Georgia,serif;z-index:1;transition:transform .65s .18s ease}
-.env-seal{position:absolute;top:47%;left:50%;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);z-index:4;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#d66865,#9a263c 60%,#681a31);box-shadow:0 2px 5px #6d263e85,inset 0 0 0 3px #c9616255;color:#ffe0a9;font-size:23px;transition:opacity .2s}
-.elegant-envelope.opening .env-flap{transform:rotateX(180deg);z-index:0}.elegant-envelope.opening .env-letter{transform:translateY(-55px)}.elegant-envelope.opening .env-seal{opacity:0}
-#invitation .primary{width:100%;font-size:15px;padding:14px}
-.invite-from{display:block;color:#d0bb94;font-size:12px;margin:12px 0 0;overflow-wrap:anywhere}.invite-later{font-size:12px;margin-top:9px;padding:7px 14px;color:#d0c4d7;border:0;background:none}
-#music-toggle[aria-pressed="true"]{border-color:#f5d88b;color:#ffe2a0}
 #petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}.petal{position:absolute;top:-26px;left:var(--left);width:var(--size);height:calc(var(--size)*.72);border-radius:75% 20% 65% 30%;background:linear-gradient(135deg,#ffc2db,#be4879);opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite;will-change:transform}.lantern{position:absolute;bottom:-80px;width:28px;height:38px;left:var(--left);border-radius:11px 11px 8px 8px;background:linear-gradient(90deg,#ca7444,#ffd381,#ca7444);box-shadow:0 0 18px #ffbf6c7c,inset 0 0 5px #a64e38;opacity:0;animation:lantern-float var(--duration) linear var(--delay) infinite}.lantern::after{content:"";position:absolute;bottom:-5px;left:7px;right:7px;height:5px;border-radius:2px;background:#b05c39}
 @keyframes petal-fall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(20deg)}12%{opacity:.57}82%{opacity:.45}100%{opacity:0;transform:translate3d(var(--drift),calc(100dvh + 40px),0) rotate(280deg)}}
 @keyframes lantern-float{0%{opacity:0;transform:translate3d(0,0,0) rotate(-5deg)}15%{opacity:.48}77%{opacity:.33}100%{opacity:0;transform:translate3d(var(--drift),calc(-100dvh - 100px),0) rotate(6deg)}}
-@media(max-width:520px){.elegant-envelope{height:126px;margin-top:18px}.env-letter{height:99px}.invite-kicker{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.year,#invitation,.petal,.lantern{animation:none!important}.petal,.lantern{display:none}.env-flap,.env-letter{transition:none}}
+@media(prefers-reduced-motion:reduce){.year,.petal,.lantern{animation:none!important}.petal,.lantern{display:none}}
 </style>
 </head>
 <body>
@@ -125,25 +108,16 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 हर सुबह उम्मीद की किरण लाए,
 हर शाम अपनों की हँसी से सज जाए।</p>
 <button type="button" class="shayari-arrow" id="verse-next" aria-label="अगली शायरी">›</button></div>
-<div class="verse-meta"><span class="verse-count" id="verse-count">1 / 4</span><button type="button" class="verse-pause" id="verse-pause" aria-label="शायरी का बदलाव रोकें">Ⅱ रोकें</button></div>
+<div class="verse-meta"><span class="verse-count" id="verse-count">1 / 6</span><button type="button" class="verse-pause" id="verse-pause" aria-label="शायरी का बदलाव रोकें">Ⅱ रोकें</button></div>
 </section>
-<div class="buttons"><button type="button" class="primary" id="share">Share New Year wishes ↗</button><button type="button" id="celebrate">✦ Celebrate!</button><button type="button" id="download-card">↓ Download greeting card</button><button type="button" id="music-toggle" aria-pressed="false" aria-label="Mute celebration music">♫ Sound on</button></div>
+<div class="buttons"><button type="button" class="primary" id="share">Share New Year wishes ↗</button><button type="button" id="celebrate">✦ Celebrate!</button><button type="button" id="download-card">↓ Download greeting card</button></div>
 <div id="status" class="status" role="status"></div>
 <noscript>Enable JavaScript to see the live countdown and fireworks.</noscript>
 </main>
 <div class="final-wish" lang="hi"><span class="ornament" aria-hidden="true">❦</span>दुआ है 2027 आपके जीवन का वो खूबसूरत अध्याय बने,<br>जिसे याद करके आपके चेहरे पर हमेशा मुस्कान आए।</div>
 <footer><label for="sender-name">With love &amp; best wishes from</label><span class="sender-field"><input id="sender-name" type="text" maxlength="80" autocomplete="name" value="Nilesh Shrivastav" placeholder="Your name" aria-label="Edit your name"><label for="sender-name" class="edit-icon" aria-label="Edit your name">✎</label></span></footer>
 </div>
-<dialog id="invitation" aria-labelledby="invite-title">
-  <div class="invite-kicker">✦ A SPECIAL WISH FOR YOU ✦</div>
-  <div class="elegant-envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-letter">2027 ✨</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">❦</div></div>
-  <h2 id="invite-title">Someone special has a wish for you</h2>
-  <p class="invite-copy" lang="hi">आपके लिए किसी ने दिल से एक खूबसूरत दुआ भेजी है।</p>
-  <button type="button" class="primary" id="open-invite">🎁 Open your surprise</button>
-  <span class="invite-from" id="invite-from">With love — Nilesh Shrivastav</span>
-  <button type="button" class="invite-later" id="skip-invite">View the greeting directly</button>
-</dialog>
-<audio id="bg-music" preload="auto" src="celebration.mp3" autoplay loop></audio>
+<audio id="bg-music" preload="auto" src="new-year-2027.mp3" autoplay loop></audio>
 <script>
 "use strict";
 const target=Date.parse("2027-01-01T00:00:00+05:30"),$=id=>document.getElementById(id);
@@ -236,18 +210,12 @@ function senderLink(){
   url.searchParams.set("v",String(verseIndex));return url.href;
 }
 senderInput.value=cleanSender(initialParams.get("from"))||defaultSender;
-function updateNames(){
-  const name=currentSender();
-  $("invite-from").textContent="With love — "+name;
-}
 function syncSenderUrl(){
-  updateNames();
   if(location.protocol!=="https:"&&location.protocol!=="http:")return;
   try{history.replaceState(history.state,"",senderLink())}catch(e){}
 }
 senderInput.addEventListener("input",syncSenderUrl);
 senderInput.addEventListener("change",()=>{senderInput.value=currentSender();syncSenderUrl()});
-updateNames();
 if(initialParams.has("to"))syncSenderUrl();
 $("share").addEventListener("click",async()=>{
   const name=currentSender(),text="🎉 Wishing You and Your Family a Happy New Year 2027!\n"+verses[verseIndex]+"\n— "+name,url=senderLink();
@@ -257,20 +225,6 @@ $("share").addEventListener("click",async()=>{
   catch(e){if(e.name==="AbortError")return}
   window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener,noreferrer");
 });
-// Elegant invitation, without replacing or hiding the original greeting permanently.
-const invitation=$("invitation");
-let opening=false;
-function revealWish(){
-  if(opening)return;opening=true;
-  $("open-invite").disabled=true;$("envelope").classList.add("opening");
-  setTimeout(()=>{if(invitation.open)invitation.close();showerUntil=performance.now()+5500;celebrate();$("headline").focus({preventScroll:true})},reduced.matches?0:720);
-}
-$("headline").tabIndex=-1;
-$("open-invite").addEventListener("click",revealWish);
-$("skip-invite").addEventListener("click",()=>invitation.close());
-if(typeof invitation.showModal==="function")invitation.showModal();
-else invitation.setAttribute("hidden","");
-invitation.addEventListener("close",()=>{$("headline").focus({preventScroll:true})});
 function makePetals(){
   const layer=$("petals");
   for(let i=0;i<12;i++){
@@ -286,22 +240,26 @@ function makePetals(){
 }
 makePetals();
 document.addEventListener("pointerup",e=>{
-  if(reduced.matches||invitation.open||$("ny-cheers")?.open||e.target.closest("button,input,label,dialog,a"))return;
+  if(reduced.matches||$("ny-cheers")?.open||e.target.closest("button,input,label,dialog,a"))return;
   burst(e.clientX,e.clientY,46);
 });
-// Original celebration instrumental. Loop continuously; use the first gesture if autoplay is blocked.
-const music=$("bg-music"),musicToggle=$("music-toggle");
+// Uploaded New Year song: autoplay when permitted, otherwise start on a visitor gesture.
+const music=$("bg-music");
 music.volume=.66;
-function soundState(){musicToggle.setAttribute("aria-pressed",String(music.muted));musicToggle.setAttribute("aria-label",music.muted?"Unmute celebration music":"Mute celebration music");musicToggle.textContent=music.muted?"♪ Sound off":"♫ Sound on"}
+const unlockEvents=["pointerdown","pointerup","click","touchend","keydown","wheel","scroll"];
+function removeMusicUnlockListeners(){
+  unlockEvents.forEach(event=>window.removeEventListener(event,startMusic,true));
+}
 function startMusic(){
   if(!music.paused)return;
-  // A trusted gesture can unlock audio on browsers even if a previous autoplay attempt is pending.
-  music.play().catch(e=>{if(e.name!=="NotAllowedError"&&e.name!=="AbortError")$("status").textContent="Celebration music is temporarily unavailable."});
+  music.play().then(removeMusicUnlockListeners).catch(error=>{
+    if(error.name!=="NotAllowedError"&&error.name!=="AbortError")console.warn("Music playback:",error);
+  });
 }
+music.addEventListener("playing",removeMusicUnlockListeners,{once:true});
 music.addEventListener("error",()=>{$("status").textContent="Celebration music is temporarily unavailable."});
-musicToggle.addEventListener("click",()=>{music.muted=!music.muted;soundState();if(!music.muted)startMusic()});
-document.addEventListener("click",startMusic,{capture:true,once:true});
-soundState();startMusic();
+unlockEvents.forEach(event=>window.addEventListener(event,startMusic,{capture:true,passive:true}));
+startMusic();
 // Local PNG download; no server processing, name or image upload.
 function cardImage(){
   const card=document.createElement("canvas");card.width=1080;card.height=1350;
@@ -341,3 +299,4 @@ $("download-card").addEventListener("click",async()=>{
 </script>
 </body>
 </html>
+
