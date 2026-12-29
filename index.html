@@ -73,16 +73,50 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 @keyframes ny-cheers-spark{0%,38%,80%,100%{opacity:0}46%{opacity:1;transform:translateX(-50%) scale(1.4)}}
 @media(max-height:560px){#ny-cheers{padding-top:14px;padding-bottom:17px}#ny-cheers .ny-stage{--ny-stage-height:145px}#ny-cheers .ny-year{font-size:44px}}
 @media(prefers-reduced-motion:reduce){#ny-cheers,#ny-cheers .ny-bottle,#ny-cheers .ny-spark{animation:none}#ny-cheers .ny-left{transform:rotate(8deg)}#ny-cheers .ny-right{transform:rotate(-8deg)}#ny-cheers .ny-spark{opacity:1}}
+/* Additive invitation and personalized celebration features. */
+.year{background-size:180% 180%;animation:gold-glimmer 8s ease-in-out infinite;filter:drop-shadow(0 7px 24px #e4ae5248);text-shadow:0 1px 0 #f4d89b0c}
+@keyframes gold-glimmer{0%,100%{background-position:0% 35%}50%{background-position:95% 65%}}
+.recipient-greeting{color:#ffe0a0;font:italic clamp(19px,3vw,28px)/1.35 Georgia,serif;overflow-wrap:anywhere;margin:1px 0 9px}
+.recipient-greeting[hidden]{display:none}#headline:focus{outline:none}
+.personalize{margin:8px auto 22px;padding:15px 16px;width:min(100%,550px);border:1px solid #edcf8b36;border-radius:16px;background:linear-gradient(145deg,#f3c2ad0b,#1e163528);text-align:left}
+.personalize h2{font:400 19px Georgia,serif;color:#f8e5b0;margin:0 0 5px;text-align:center}.personalize p{color:#bdb5cb;font-size:12px;margin:0 0 12px;text-align:center;line-height:1.45}
+.name-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.name-pair label{display:block;font-size:11px;color:#e9d4a6;letter-spacing:.04em}
+.name-pair input{margin-top:6px;width:100%;min-width:0;border:1px solid #e6cc9059;border-radius:9px;background:#ffffff08;color:#fff1cd;padding:10px 11px;font:500 16px system-ui;outline:none}
+.name-pair input:focus{border-color:#f5d88b;box-shadow:0 0 0 1px #f5d88b}.name-pair input::placeholder{color:#a89bb1;font-size:13px}
+.footer-sender{color:#f2d9a1;overflow-wrap:anywhere;max-width:100%}
+#invitation{width:min(92vw,460px);max-height:calc(100dvh - 24px);overflow:auto;position:fixed;inset:0;margin:auto;border:1px solid #ca9d5b99;border-radius:27px;padding:29px 24px 24px;text-align:center;background:radial-gradient(ellipse at 50% 34%,#48304f 0%,#201936 48%,#0e1024 100%);color:#fff6e3;box-shadow:0 0 60px #e9b95c24,0 25px 100px #000a;animation:ny-open .4s both}
+#invitation::backdrop{background:#050513d9;backdrop-filter:blur(7px)}
+#invitation h2{font:400 clamp(25px,5.5vw,34px)/1.16 Georgia,serif;margin:14px 0 8px;color:#fff1cc;overflow-wrap:anywhere}
+#invitation .invite-copy{font-size:15px;margin:10px auto 18px;max-width:300px;line-height:1.65;color:#f8ead4}
+.invite-kicker{color:#e9ce96;font-size:11px;letter-spacing:.18em;font-weight:600}
+.elegant-envelope{width:min(70%,245px);height:145px;position:relative;margin:22px auto 15px;perspective:600px;filter:drop-shadow(0 9px 12px #0007);isolation:isolate}
+.env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:8px}
+.env-back{background:linear-gradient(145deg,#c6a363,#f8e6bd 46%,#c09457);border:1px solid #f8efce}
+.env-front{background:linear-gradient(150deg,#fce8b7,#cf9954);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);z-index:2}
+.env-flap{background:linear-gradient(160deg,#fff1c7,#e8bc75);clip-path:polygon(0 0,100% 0,50% 65%);z-index:3;transform-origin:top;transition:transform .65s ease}
+.env-letter{position:absolute;bottom:13px;left:9%;right:9%;height:112px;background:linear-gradient(140deg,#fffaf0,#f3dfb6);color:#71482b;border:1px solid #fff;border-radius:5px;padding:12px 4px;font:italic 25px Georgia,serif;z-index:1;transition:transform .65s .18s ease}
+.env-seal{position:absolute;top:47%;left:50%;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);z-index:4;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#d66865,#9a263c 60%,#681a31);box-shadow:0 2px 5px #6d263e85,inset 0 0 0 3px #c9616255;color:#ffe0a9;font-size:23px;transition:opacity .2s}
+.elegant-envelope.opening .env-flap{transform:rotateX(180deg);z-index:0}.elegant-envelope.opening .env-letter{transform:translateY(-55px)}.elegant-envelope.opening .env-seal{opacity:0}
+#invitation .primary{width:100%;font-size:15px;padding:14px}
+.invite-from{display:block;color:#d0bb94;font-size:12px;margin:12px 0 0;overflow-wrap:anywhere}.invite-later{font-size:12px;margin-top:9px;padding:7px 14px;color:#d0c4d7;border:0;background:none}
+#music-toggle[aria-pressed="true"]{border-color:#f5d88b;color:#ffe2a0}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}.petal{position:absolute;top:-26px;left:var(--left);width:var(--size);height:calc(var(--size)*.72);border-radius:75% 20% 65% 30%;background:linear-gradient(135deg,#ffc2db,#be4879);opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite;will-change:transform}.lantern{position:absolute;bottom:-80px;width:28px;height:38px;left:var(--left);border-radius:11px 11px 8px 8px;background:linear-gradient(90deg,#ca7444,#ffd381,#ca7444);box-shadow:0 0 18px #ffbf6c7c,inset 0 0 5px #a64e38;opacity:0;animation:lantern-float var(--duration) linear var(--delay) infinite}.lantern::after{content:"";position:absolute;bottom:-5px;left:7px;right:7px;height:5px;border-radius:2px;background:#b05c39}
+@keyframes petal-fall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(20deg)}12%{opacity:.57}82%{opacity:.45}100%{opacity:0;transform:translate3d(var(--drift),calc(100dvh + 40px),0) rotate(280deg)}}
+@keyframes lantern-float{0%{opacity:0;transform:translate3d(0,0,0) rotate(-5deg)}15%{opacity:.48}77%{opacity:.33}100%{opacity:0;transform:translate3d(var(--drift),calc(-100dvh - 100px),0) rotate(6deg)}}
+@media(max-width:520px){.personalize{padding:12px}.name-pair{grid-template-columns:1fr}.elegant-envelope{height:126px;margin-top:18px}.env-letter{height:99px}.invite-kicker{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.year,#invitation,.petal,.lantern{animation:none!important}.petal,.lantern{display:none}.env-flap,.env-letter{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div><div class="floral-border" id="floral-border" aria-hidden="true"></div>
+<div id="petals" aria-hidden="true"></div>
 <div class="page">
 <header class="top"><div class="brand"><span class="spark" aria-hidden="true">✦</span> New Year 2027</div><div class="live"><span class="dot"></span><span id="clock">India time</span></div></header>
 <main>
 <div class="eyebrow" id="eyebrow">The countdown begins</div>
 <h1 id="headline">Wishing You and Your Family a Happy New Year</h1>
 <div class="year" aria-label="2027">2027</div>
+<p class="recipient-greeting" id="recipient-greeting" hidden></p>
 <p class="intro" id="intro">May this year bring you endless happiness, love and success.</p>
 <div class="timer" id="timer" aria-label="Time remaining until New Year in India">
 <div class="unit"><span class="number" id="days">--</span><span class="label">Days</span></div>
@@ -101,13 +135,27 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 <button type="button" class="shayari-arrow" id="verse-next" aria-label="अगली शायरी">›</button></div>
 <div class="verse-meta"><span class="verse-count" id="verse-count">1 / 4</span><button type="button" class="verse-pause" id="verse-pause" aria-label="शायरी का बदलाव रोकें">Ⅱ रोकें</button></div>
 </section>
-<div class="buttons"><button type="button" class="primary" id="share">Share New Year wishes ↗</button><button type="button" id="celebrate">✦ Celebrate!</button></div>
+<div class="buttons"><button type="button" class="primary" id="share">Share New Year wishes ↗</button><button type="button" id="celebrate">✦ Celebrate!</button><button type="button" id="download-card">↓ Download greeting card</button><button type="button" id="music-toggle" aria-pressed="false" aria-label="Mute celebration music">♫ Sound on</button><button type="button" id="edit-wish">✎ Personalize</button></div>
 <div id="status" class="status" role="status"></div>
 <noscript>Enable JavaScript to see the live countdown and fireworks.</noscript>
 </main>
 <div class="final-wish" lang="hi"><span class="ornament" aria-hidden="true">❦</span>दुआ है 2027 आपके जीवन का वो खूबसूरत अध्याय बने,<br>जिसे याद करके आपके चेहरे पर हमेशा मुस्कान आए।</div>
-<footer><label for="sender-name">With love &amp; best wishes from</label><span class="sender-field"><input id="sender-name" type="text" maxlength="80" autocomplete="name" value="Nilesh Shrivastav" placeholder="Your name" aria-label="Edit your name"><label for="sender-name" class="edit-icon" aria-label="Edit your name">✎</label></span></footer>
+<section class="personalize" id="personalize" aria-labelledby="personalize-title">
+<h2 id="personalize-title">Make this wish yours</h2><p>Change the names and share your own greeting with someone special.</p>
+<div class="name-pair"><label for="sender-name">From <input id="sender-name" type="text" maxlength="80" autocomplete="name" value="Nilesh Shrivastav" placeholder="Your name"></label><label for="recipient-name">To (optional) <input id="recipient-name" type="text" maxlength="80" autocomplete="off" placeholder="Name or family"></label></div>
+</section>
+<footer>With love &amp; best wishes from <strong id="footer-sender" class="footer-sender">Nilesh Shrivastav</strong></footer>
 </div>
+<dialog id="invitation" aria-labelledby="invite-title">
+  <div class="invite-kicker">✦ A SPECIAL WISH FOR YOU ✦</div>
+  <div class="elegant-envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-letter">2027 ✨</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">❦</div></div>
+  <h2 id="invite-title">Someone special has a wish for you</h2>
+  <p class="invite-copy" lang="hi">आपके लिए किसी ने दिल से एक खूबसूरत दुआ भेजी है।</p>
+  <button type="button" class="primary" id="open-invite">🎁 Open your surprise</button>
+  <span class="invite-from" id="invite-from">With love — Nilesh Shrivastav</span>
+  <button type="button" class="invite-later" id="skip-invite">View the greeting directly</button>
+</dialog>
+<audio id="bg-music" preload="auto" src="celebration.mp3" autoplay loop></audio>
 <script>
 "use strict";
 const target=Date.parse("2027-01-01T00:00:00+05:30"),$=id=>document.getElementById(id);
@@ -120,10 +168,10 @@ function update(){
   $("minutes").textContent=String(Math.floor(remaining%3600/60)).padStart(2,"0");
   $("seconds").textContent=String(remaining%60).padStart(2,"0");
   $("clock").textContent=timeFormat.format(new Date(now))+" IST";
-  if(now>=target&&!arrived){arrived=true;$("headline").textContent="Wishing You and Your Family a Happy New Year!";$("eyebrow").textContent="Welcome to 2027";$("intro").textContent="May this year bring you endless happiness, love and success."; $("date").textContent="The new year is here!";if(!reduced.matches)celebrate();}
+  if(now>=target&&!arrived){arrived=true;showerUntil=performance.now()+12000;$("headline").textContent="Wishing You and Your Family a Happy New Year!";$("eyebrow").textContent="Welcome to 2027";$("intro").textContent="May this year bring you endless happiness, love and success."; $("date").textContent="The new year is here!";if(!reduced.matches)celebrate();}
 }
 const canvas=$("sky"),ctx=canvas.getContext("2d"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let W=0,H=0,stars=[],particles=[],lastBurst=0,lastFrame=0,raf=0;
+let W=0,H=0,stars=[],particles=[],lastBurst=0,lastFrame=0,raf=0,showerUntil=0;
 const florals=["🌸","🌺","🌼","🌷","🌿","🌸","✨","🌼","🌺","🌿"];
 let blooms=[];
 function buildBlooms(){
@@ -147,7 +195,7 @@ function celebrate(force=false){if(reduced.matches&&!force)return;burst(W*.16,H*
 function draw(t,still=false){ctx.clearRect(0,0,W,H);for(const s of stars){ctx.globalAlpha=s.alpha*(still?1:.76+.24*Math.sin(t*.0015+s.phase));ctx.fillStyle="#ffe8b0";ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   if(still){for(const [x,y,r,col] of [[W*.12,H*.23,60,colors[0]],[W*.86,H*.19,76,colors[3]],[W*.83,H*.73,50,colors[1]]]){for(let i=0;i<24;i++){const a=i*Math.PI/12;ctx.strokeStyle=col;ctx.globalAlpha=.23;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.65,y+Math.sin(a)*r*.65);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}}ctx.globalAlpha=1;return}
   const step=Math.min(2,Math.max(.3,(t-lastFrame)/16.666||1));lastFrame=t;
-  if(t-lastBurst>(arrived?1300:2100)){lastBurst=t;const side=Math.random()<.5;burst(W*(side?rand(.04,.26):rand(.74,.96)),H*rand(.06,.64),Math.round(rand(38,65)))}
+  if(t-lastBurst>(t<showerUntil?380:arrived?1300:2100)){lastBurst=t;const side=Math.random()<.5;burst(W*(side?rand(.04,.26):rand(.74,.96)),H*rand(.06,.64),Math.round(rand(38,65)))}
   ctx.lineCap="round";
   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*step;p.y+=p.vy*step;p.vx*=Math.pow(.985,step);p.vy=p.vy*Math.pow(.982,step)+.035*step;p.life-=.009*step;if(p.life<=0){particles.splice(i,1);continue}ctx.globalAlpha=p.life*.76;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.px-p.vx*1.2,p.py-p.vy*1.2);ctx.lineTo(p.x,p.y);ctx.stroke()}ctx.globalAlpha=1;
 }
@@ -158,15 +206,21 @@ const verses=[
   "बीते कल के ग़म कहीं खो जाएँ,\nअधूरे ख्वाब भी पूरे हो जाएँ।\nहर सुबह उम्मीद की किरण लाए,\nहर शाम अपनों की हँसी से सज जाए।",
   "साल बदले, मगर एहसास न बदले,\nवक़्त बदले, मगर विश्वास न बदले।\nदूरियाँ चाहे कितनी भी आ जाएँ,\nअपनों के लिए दिल का प्यार न बदले।",
   "थके हुए कदमों को नई उड़ान मिले,\nहर कोशिश को नई पहचान मिले।\nइस साल हर सपना सच होने लगे,\nहर छोटे ख्वाब को बड़ा आसमान मिले।",
-  "हर दर्द को थोड़ा आराम मिले,\nथके दिल को सुकून भरी शाम मिले।\nअपनों का साथ यूँ ही बना रहे,\nहर सुबह खुशियों का पैगाम मिले।"
+  "हर दर्द को थोड़ा आराम मिले,\nथके दिल को सुकून भरी शाम मिले।\nअपनों का साथ यूँ ही बना रहे,\nहर सुबह खुशियों का पैगाम मिले।",
+  "जो दूर हैं, वो भी दिल के पास रहें,\nहर रिश्ते में मीठे से एहसास रहें।\nकुछ इस तरह खिले ये नया साल,\nकि हर चेहरे पर मुस्कान का वास रहे।",
+  "उम्मीद का हर एक दिया जलता रहे,\nअपनों का हाथ हाथ में चलता रहे।\nसाल नया हो, खुशियाँ हों बेशुमार,\nहर पल आपकी ज़िंदगी सँवरती रहे।"
 ];
 let verseIndex=0,versePaused=reduced.matches,lastVerseAt=Date.now();
+const initialParams=new URLSearchParams(location.search);
+const sharedVerse=initialParams.get("v");
+const initialVerse=sharedVerse!==null&&/^\d+$/.test(sharedVerse)&&Number(sharedVerse)<verses.length?Number(sharedVerse):Math.floor(Math.random()*verses.length);
+
 function showVerse(index){verseIndex=(index+verses.length)%verses.length;$("verse").textContent=verses[verseIndex];$("verse-count").textContent=(verseIndex+1)+" / "+verses.length;lastVerseAt=Date.now()}
 function paintPause(){$("verse-pause").textContent=versePaused?"▶ चलाएँ":"Ⅱ रोकें";$("verse-pause").setAttribute("aria-label",versePaused?"शायरी का बदलाव शुरू करें":"शायरी का बदलाव रोकें")}
 $("verse-prev").addEventListener("click",()=>showVerse(verseIndex-1));$("verse-next").addEventListener("click",()=>showVerse(verseIndex+1));
 $("verse-pause").addEventListener("click",()=>{versePaused=!versePaused;lastVerseAt=Date.now();paintPause()});
 reduced.addEventListener("change",()=>{versePaused=reduced.matches;paintPause()});
-paintPause();setInterval(()=>{if(!versePaused&&!document.hidden&&Date.now()-lastVerseAt>=15000)showVerse(verseIndex+1)},500);
+showVerse(initialVerse);paintPause();setInterval(()=>{if(!versePaused&&!document.hidden&&Date.now()-lastVerseAt>=15000)showVerse(verseIndex+1)},500);
 let cheersTimer=0;
 function showCheers(){
   clearTimeout(cheersTimer);
@@ -184,28 +238,127 @@ function showCheers(){
   cheersTimer=setTimeout(()=>{if(effect.open)effect.close()},6500);
 }
 $("celebrate").addEventListener("click",()=>{celebrate(true);showCheers();$("status").textContent="🎉 Cheers to 2027! Happy New Year to you and your family!";});
-// Keep the sender in the shared URL so the recipient sees the same editable name.
-const defaultSender="Nilesh Shrivastav",senderInput=$("sender-name");
+// Editable sender, recipient and selected verse travel with every shared link.
+const defaultSender="Nilesh Shrivastav",senderInput=$("sender-name"),recipientInput=$("recipient-name");
 function cleanSender(value){return String(value||"").replace(/\s+/g," ").trim().slice(0,80)}
 function currentSender(){return cleanSender(senderInput.value)||defaultSender}
+function currentRecipient(){return cleanSender(recipientInput.value)}
 function senderLink(){
   const url=new URL(location.protocol==="https:"||location.protocol==="http:"?location.href:"https://nileshshrivastav-dev.github.io/happy-new-year-2027/");
-  url.hash="";url.search="";url.searchParams.set("from",currentSender());return url.href;
+  url.hash="";url.search="";url.searchParams.set("from",currentSender());
+  if(currentRecipient())url.searchParams.set("to",currentRecipient());
+  url.searchParams.set("v",String(verseIndex));return url.href;
 }
-try{const sharedName=cleanSender(new URL(location.href).searchParams.get("from"));senderInput.value=sharedName||defaultSender}catch(e){senderInput.value=defaultSender}
+senderInput.value=cleanSender(initialParams.get("from"))||defaultSender;
+recipientInput.value=cleanSender(initialParams.get("to"));
+function updateNames(){
+  const name=currentSender(),to=currentRecipient();
+  $("footer-sender").textContent=name;
+  $("recipient-greeting").textContent=to?"Dear "+to+",":"";
+  $("recipient-greeting").hidden=!to;
+  $("invite-title").textContent=to?"A special wish for "+to:"Someone special has a wish for you";
+  $("invite-from").textContent="With love — "+name;
+}
 function syncSenderUrl(){
+  updateNames();
   if(location.protocol!=="https:"&&location.protocol!=="http:")return;
   try{history.replaceState(history.state,"",senderLink())}catch(e){}
 }
-senderInput.addEventListener("input",syncSenderUrl);
-senderInput.addEventListener("change",()=>{senderInput.value=currentSender();syncSenderUrl()});
+[senderInput,recipientInput].forEach(input=>{
+  input.addEventListener("input",syncSenderUrl);
+  input.addEventListener("change",()=>{input.value=input===senderInput?currentSender():currentRecipient();syncSenderUrl()});
+});
+updateNames();
+$("edit-wish").addEventListener("click",()=>{$("personalize").scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"});senderInput.focus({preventScroll:true})});
 $("share").addEventListener("click",async()=>{
-  const name=currentSender(),text="🎉 Wishing You and Your Family a Happy New Year 2027!\n"+verses[verseIndex]+"\n— "+name,url=senderLink();
+  const name=currentSender(),to=currentRecipient(),text="🎉 "+(to?"Dear "+to+",\n":"")+"Wishing You and Your Family a Happy New Year 2027!\n"+verses[verseIndex]+"\n— "+name,url=senderLink();
   syncSenderUrl();
   try{if(navigator.share){await navigator.share({title:"Happy New Year 2027",text,url});return}
   if(navigator.clipboard){await navigator.clipboard.writeText(text+"\n"+url);$("status").textContent="Personalised wish copied — share it with your loved ones!";return}}
   catch(e){if(e.name==="AbortError")return}
   window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener,noreferrer");
+});
+// Elegant invitation, without replacing or hiding the original greeting permanently.
+const invitation=$("invitation");
+let opening=false;
+function revealWish(){
+  if(opening)return;opening=true;
+  $("open-invite").disabled=true;$("envelope").classList.add("opening");
+  setTimeout(()=>{if(invitation.open)invitation.close();showerUntil=performance.now()+5500;celebrate();$("headline").focus({preventScroll:true})},reduced.matches?0:720);
+}
+$("headline").tabIndex=-1;
+$("open-invite").addEventListener("click",revealWish);
+$("skip-invite").addEventListener("click",()=>invitation.close());
+if(typeof invitation.showModal==="function")invitation.showModal();
+else invitation.setAttribute("hidden","");
+invitation.addEventListener("close",()=>{$("headline").focus({preventScroll:true})});
+function makePetals(){
+  const layer=$("petals");
+  for(let i=0;i<12;i++){
+    const petal=document.createElement("i");petal.className="petal";
+    petal.style.cssText="--left:"+rand(2,98)+"%;--size:"+rand(8,17)+"px;--duration:"+rand(12,22)+"s;--delay:"+rand(-22,0)+"s;--drift:"+rand(-90,90)+"px";
+    layer.appendChild(petal);
+  }
+  for(let i=0;i<3;i++){
+    const lantern=document.createElement("i");lantern.className="lantern";
+    lantern.style.cssText="--left:"+[8,86,93][i]+"%;--duration:"+rand(22,35)+"s;--delay:"+rand(-30,0)+"s;--drift:"+rand(-42,42)+"px";
+    layer.appendChild(lantern);
+  }
+}
+makePetals();
+document.addEventListener("pointerup",e=>{
+  if(reduced.matches||invitation.open||$("ny-cheers")?.open||e.target.closest("button,input,label,dialog,a"))return;
+  burst(e.clientX,e.clientY,46);
+});
+// Original celebration instrumental. Loop continuously; use the first gesture if autoplay is blocked.
+const music=$("bg-music"),musicToggle=$("music-toggle");
+music.volume=.66;
+function soundState(){musicToggle.setAttribute("aria-pressed",String(music.muted));musicToggle.setAttribute("aria-label",music.muted?"Unmute celebration music":"Mute celebration music");musicToggle.textContent=music.muted?"♪ Sound off":"♫ Sound on"}
+function startMusic(){
+  if(!music.paused)return;
+  // A trusted gesture can unlock audio on browsers even if a previous autoplay attempt is pending.
+  music.play().catch(e=>{if(e.name!=="NotAllowedError"&&e.name!=="AbortError")$("status").textContent="Celebration music is temporarily unavailable."});
+}
+music.addEventListener("error",()=>{$("status").textContent="Celebration music is temporarily unavailable."});
+musicToggle.addEventListener("click",()=>{music.muted=!music.muted;soundState();if(!music.muted)startMusic()});
+document.addEventListener("click",startMusic,{capture:true,once:true});
+soundState();startMusic();
+// Local PNG download; no server processing, name or image upload.
+function cardImage(){
+  const card=document.createElement("canvas");card.width=1080;card.height=1350;
+  const c=card.getContext("2d"),w=card.width,h=card.height;
+  const bg=c.createRadialGradient(540,460,25,540,650,875);bg.addColorStop(0,"#3a244b");bg.addColorStop(.57,"#17172e");bg.addColorStop(1,"#080919");c.fillStyle=bg;c.fillRect(0,0,w,h);
+  c.strokeStyle="#c9a66a";c.lineWidth=3;c.strokeRect(34,34,w-68,h-68);c.strokeStyle="#795d45";c.lineWidth=1;c.strokeRect(49,49,w-98,h-98);
+  for(let i=0;i<130;i++){c.fillStyle=i%5?"#ffe1a141":"#fff1bc";c.beginPath();c.arc(rand(62,w-62),rand(62,h-62),rand(.6,2.6),0,Math.PI*2);c.fill()}
+  function firework(x,y,r,col){c.strokeStyle=col;c.lineWidth=2;for(let i=0;i<24;i++){const a=i*Math.PI/12;c.beginPath();c.moveTo(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}}
+  firework(145,225,75,"#ffce7e");firework(935,231,84,"#e1a9ee");firework(140,1085,67,"#ce86a9");firework(940,1100,65,"#f5d18a");
+  c.textAlign="center";c.textBaseline="middle";
+  function line(str,y,size,color,font="Georgia, serif",max=900){c.font=size+"px "+font;c.fillStyle=color;c.fillText(str,w/2,y,max)}
+  function words(str,size,font,max){c.font=size+"px "+font;const out=[];let current="";for(const word of str.split(" ")){let next=current?current+" "+word:word;if(current&&c.measureText(next).width>max){out.push(current);current=word}else current=next}if(current)out.push(current);return out}
+  line("✦",128,44,"#eac47d");
+  const to=currentRecipient();line(to?"Dear "+to:"Wishing you and your family",201,42,"#f6dfac","Georgia, serif",850);
+  if(to)line("Wishing you and your family",258,37,"#fff6e5");
+  line("Happy New Year",to?330:301,70,"#fff6e5");
+  const gold=c.createLinearGradient(0,390,0,605);gold.addColorStop(0,"#fff3c4");gold.addColorStop(.48,"#e7b665");gold.addColorStop(1,"#c7974d");
+  line("2027",490,235,gold,"Georgia, serif");
+  c.strokeStyle="#ab864b";c.lineWidth=1;c.beginPath();c.moveTo(280,630);c.lineTo(800,630);c.stroke();
+  const hindi='"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif';
+  const verseLines=verses[verseIndex].split("\n").flatMap(v=>words(v,36,hindi,840));
+  const spacing=Math.min(58,240/Math.max(1,verseLines.length-1)),first=800-(verseLines.length-1)*spacing/2;
+  verseLines.forEach((v,i)=>line(v,first+i*spacing,36,"#fff2db",hindi,900));
+  line("❦",1006,52,"#eac47d");
+  line("With love and best wishes",1080,32,"#d9c1a5");
+  line(currentSender(),1144,52,"#ffe1a0","Georgia, serif",860);
+  line("May 2027 bring happiness, love and success.",1245,27,"#d9c1a5","Georgia, serif",900);
+  return card;
+}
+$("download-card").addEventListener("click",async()=>{
+  try{
+    if(document.fonts?.ready)await document.fonts.ready;
+    const card=cardImage();
+    card.toBlob(blob=>{if(!blob){$("status").textContent="Could not create your card.";return}
+      const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Happy-New-Year-2027.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$("status").textContent="Your personalized greeting card is ready!";},"image/png");
+  }catch(e){$("status").textContent="Could not create your card. Please try again."}
 });
 </script>
 </body>
